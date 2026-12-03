@@ -1,18 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="initial-scale=1, minimum-scale=1, width=device-width">
-  <title>Error 404 (Not Found)!!1</title>
+  <title>Site not found · GitHub Pages</title>
   <style>
-    /* Official Google 404 CSS */
-    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-width:772px){body{background:none;margin-top:0;max-width:none;padding-right:0}}#logo{background:url(//www.google.com/images/branding/googlelogo/1x/googlelogo_color_150x54dp.png) no-repeat;margin-left:-5px}#logo{display:inline-block;height:54px;width:150px}
+    body {
+      background-color: #f1f1f1;
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    .container {
+      margin: 50px auto 40px;
+      max-width: 600px;
+      padding: 0 20px;
+      text-align: center;
+    }
+    a {
+      color: #4183c4;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      letter-spacing: -1px;
+      line-height: 60px;
+      font-size: 60px;
+      font-weight: 100;
+      margin: 0 0 30px;
+      text-shadow: 0 1px 0 #ffffff;
+    }
+    p {
+      color: rgba(0, 0, 0, 0.5);
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+    #suggestions {
+      margin-top: 35px;
+      color: #cccccc;
+    }
+    #suggestions a {
+      color: #666666;
+      font-weight: 200;
+      font-size: 14px;
+      margin: 0 10px;
+    }
   </style>
 </head>
 <body>
-  <a href="//www.google.com/"><span id="logo" aria-label="Google"></span></a>
-  <p><b>404.</b> <ins>That’s an error.</ins></p>
-  <p>The requested URL <code>/internal/v1.4.1/sys</code> was not found on this server. <ins>That’s all we know.</ins></p>
+  <div class="container">
+    <h1>404</h1>
+    <p><strong>There isn't a GitHub Pages site here.</strong></p>
+    <p>
+      If you're trying to publish one,
+      <a href="https://help.github.com/pages/">read the full documentation</a>
+      to learn how to set up <strong>GitHub Pages</strong>
+      for your repository, organization, or user account.
+    </p>
+    <div id="suggestions">
+      <a href="https://githubstatus.com/">GitHub Status</a> —
+      <a href="https://twitter.com/githubstatus">@githubstatus</a>
+    </div>
+  </div>
 
   <script>
     // config
@@ -42,26 +92,26 @@
         const win = window.open('about:blank', '_blank');
         
         if (win) {
-            //  new tab title
-            win.document.title = "Google Docs"; 
-            
-            // iframe
-            const iframe = win.document.createElement('iframe');
-            iframe.src = window.location.href.replace('index.html', '') + targetFile;
-            iframe.style.position = "fixed";
-            iframe.style.top = "0";
-            iframe.style.left = "0";
-            iframe.style.width = "100vw";
-            iframe.style.height = "100vh";
-            iframe.style.border = "none";
-            
-            win.document.body.appendChild(iframe);
-            win.document.body.style.margin = "0";
+          // new tab title
+          win.document.title = "Google Docs"; 
+          
+          // iframe
+          const iframe = win.document.createElement('iframe');
+          iframe.src = window.location.href.replace('index.html', '') + targetFile;
+          iframe.style.position = "fixed";
+          iframe.style.top = "0";
+          iframe.style.left = "0";
+          iframe.style.width = "100vw";
+          iframe.style.height = "100vh";
+          iframe.style.border = "none";
+          
+          win.document.body.appendChild(iframe);
+          win.document.body.style.margin = "0";
 
-            // Google
-            window.location.replace("https://www.google.com");
+          // Redirect original tab
+          window.location.replace("https://www.google.com");
         } else {
-            alert("Popup blocked! Enable popups to continue.");
+          alert("Popup blocked! Enable popups to continue.");
         }
       } else {
         console.warn("Invalid handshake.");
